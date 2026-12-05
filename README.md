@@ -1,79 +1,74 @@
 # Smart Inventory Management System
 
-## Overview
+[![Java](https://img.shields.io/badge/Java-JDK%208%2B-ED8B00?logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
+[![MySQL](https://img.shields.io/badge/MySQL-JDBC-4479A1?logo=mysql&logoColor=white)](https://www.mysql.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 
-A Java-based application for managing inventory with a Swing GUI and MySQL database.
+A desktop **Java Swing** and **MySQL** inventory management application featuring role-based login, a live dashboard, and CRUD workflows for **Products**, **Suppliers**, and **Sales** records.
 
-## Features
+---
 
-- User login
-- Inventory dashboard
-- Product, supplier, and sales management
+## Architecture
 
-## Prerequisites
+```mermaid
+flowchart LR
+    UI["Java Swing GUI<br/>(LoginForm, Dashboard, ProductForm, SalesForm, SupplierForm)"] --> APP["Application Layer<br/>(App, Product, Sale, Supplier, User)"]
+    APP --> DB["JDBC Connector<br/>(DatabaseConnection.java)"]
+    DB <--> SQL["MySQL Database (inventory)<br/>users · suppliers · products · sales"]
+```
 
-- JDK 8+
-- MySQL Server
-- MySQL Connector/J (JDBC driver)
-- XAMPP or similar tool for MySQL
+---
 
-## Setup
+## Key Features
 
-### 1. Clone the Repository
+- **Authentication:** Role-based user login (`LoginForm.java`, `User.java`).
+- **Inventory & Supplier CRUD:** Manage products (`ProductForm.java`), supplier contacts (`SupplierForm.java`), and stock levels.
+- **Sales Tracking:** Record sales transactions (`SalesForm.java`) linked to product inventory.
+- **Database Schema:** Ready-to-import MySQL schema (`code/bin/resources/database/schema.sql`) with `users`, `suppliers`, `products`, and `sales` tables.
 
-git clone <repository-url>
-cd SmartInventoryManagementSystem
-## 2.Set up MYSQL
-Start MySQL using XAMPP or another tool.
+---
 
-Create Database:
+## Getting Started
 
+### 1. Prerequisites
+- Java Development Kit (**JDK 8+**)
+- **MySQL Server**
+- **MySQL Connector/J** (`mysql-connector-j`)
 
-CREATE DATABASE inventory;
-Run the SQL Schema:
+### 2. Clone & initialize the database
 
-Run the SQL commands from resources/database/schema.sql to set up the users table.
+```bash
+git clone https://github.com/sivamaniPITTALA/smart-inventory-system.git
+cd smart-inventory-system
 
-Insert Sample Data (optional):
+mysql -u root -p < code/bin/resources/database/schema.sql
+```
 
+Update your database host, username, and password in `config.properties` (inside `code/`).
 
-INSERT INTO users (username, password) VALUES ('admin', 'admin123');
-## 3.Configure Database Connection
-Create a config.properties file in the project root with the following content:
+### 3. Compile & run from `code/`
 
+```bash
+cd code
+javac -cp ".;path/to/mysql-connector-j.jar" -d bin src/com/inventory/main/*.java
+java -cp "bin;path/to/mysql-connector-j.jar" com.inventory.main.App
+```
 
-db.url=jdbc:mysql://localhost:3306/inventory
-db.user=root
-db.password=your_mysql_password
+*(On Linux/macOS, replace `;` with `:` in `-cp`.)*
 
-## 4. Build and Run
-Command Line
-Compile:
+---
 
-javac -cp "lib/mysql-connector-j-9.0.0.jar" -d bin src/com/inventory/main/*.java
-Run:
+## Project Structure
 
-java -cp "bin;lib/mysql-connector-j-9.0.0.jar" com.inventory.main.App "jdbc:mysql://localhost:3306/inventory" "root" "your_mysql_password"
-IDE
-Import the project.
-Add MySQL Connector/J to the classpath.
-Run the App class.
+```text
+smart-inventory-system/
+└── code/
+    ├── src/com/inventory/main/   # App, DatabaseConnection, LoginForm, Dashboard, Product/Sale/Supplier forms & models
+    └── bin/resources/database/   # schema.sql (MySQL schema)
+```
 
-## Screenshots
-Login Form:
+---
 
-![LoginSS](https://github.com/user-attachments/assets/ca78baf3-bd03-497a-8a79-762ca08ca9f2)
+## License
 
-Dashboard:
-
-![DashBoardSS](https://github.com/user-attachments/assets/912b7d79-bb4e-443c-830d-c42a8307b48e)
-
-## Troubleshoots
-Connection Issues: Check MySQL server, URL, username, and password in config.properties.
-Driver Not Found: Ensure MySQL Connector/J is in the lib directory and included in the classpath.
-Contributing
-Fork the repo and submit a pull request for contributions.
-
-
-## Contact
-For questions, email sivamanipittala@gmail.com
+Licensed under the [MIT License](./LICENSE).
